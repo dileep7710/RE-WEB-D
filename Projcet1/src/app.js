@@ -1,24 +1,11 @@
 const express = require("express");
-const noteModel = require("./models/note.model");
+const noteModel = require("./models/post.model");
 
 const app = express();
-app.use(express.json()); 
+app.use(express.json());
 
-
-/* tittle , description */
-/* POST /notes */
-
-app.post("/notes", async (req, res) => {
-    
-    const data = req.body; /* {tittle, description} */
-    await noteModel.create({
-        title: data.title,
-        description: data.description
-    })
-    res.status(201).json({  
-        message: "Note created"
-    });
-    
+app.post("/create-post", async (req, res) => {
+     console.log(req.body);
 });
 
 /* GET /notes */
