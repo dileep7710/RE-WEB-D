@@ -4,10 +4,9 @@ node_modules/
 .git_backup
 
 
-BACKEND/
-EJSDIR/
-EXPRESSDIR/
-MISCELLIANCE/
-package.json
-package-lock.json
-
+/BACKEND/
+/EJSDIR/
+/EXPRESSDIR/
+/MISCELLIANCE/
+/package.json
+/package-lock.json
