@@ -1,16 +1,17 @@
-const ImageKit = require("@imagekit/nodejs");
+const { ImageKit } = require("@imagekit/nodejs");
 
-const imagekit = new ImageKit({
+const imageKitClient = new ImageKit({
     privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
 });
 
-async function uploadFile(buffer) {
-
-    const result = await imagekit.files.upload({
-        file: buffer.toString("base64"), // required
-        fileName: "image.jpg"
+async function uploadFile(file) {
+    const result = await imageKitClient.files.upload({
+        file,
+        fileName: "nusic_" + Date.now(),
+        folder: "yt-complete-backend/music"
     })
+
     return result;
 }
 
-module.exports = uploadFile;
+module.exports = { uploadFile };
